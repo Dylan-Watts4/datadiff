@@ -1,0 +1,11 @@
+.venv/
+.cursor/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+dist/
+*.egg-info/
+bench/out/
+.datadiff-tmp/

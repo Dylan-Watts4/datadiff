@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datadiff.invalid/schema/report-v2.json",
+  "title": "datadiff report file (format_version 2)",
+  "description": "On-disk report. sha256 is SHA-256 over the RFC 8785 encoding of canonical. header is not hashed and is where input paths live. format_version 1 is not valid here; verify rejects it with DD009. engine \"tree\" is reserved and not implemented (DD011). A change id is the first 32 lowercase hex characters (128 bits) of SHA-256 over the RFC 8785 encoding of {column, engine, key, new, old}. key in that preimage is the lowercase hex of the canonical key bytes. column is null for a row-level added or removed change; old and new are then objects of compared value columns to [type, text] pairs, or null on the side that has no row. A changed cell sets column to the compared column name and old/new to that cell's [type, text] pair. Floats in those pairs are IEEE hex. changes are ordered by canonical key bytes, then kind (removed, changed, added), then column name. The order does not depend on threads, partitions, or input row order.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["canonical", "sha256", "header"],
+  "properties": {
+    "canonical": {"$ref": "#/$defs/envelope"},
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of JCS(canonical)."
+    },
+    "header": {
+      "type": "object",
+      "description": "Unhashed. May contain paths, generated_at, hostname, threads, memory, partitions and timings.",
+      "properties": {
+        "paths": {
+          "type": "object",
+          "description": "Filesystem paths. Excluded from the hash.",
+          "additionalProperties": {"type": "string"}
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "envelope": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["format_version", "engine", "inputs", "options", "summary", "changes"],
+      "properties": {
+        "format_version": {"const": "2"},
+        "engine": {"enum": ["table", "tree"]},
+        "engine_version": {"type": "string"},
+        "inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["left", "right"],
+          "properties": {
+            "left": {"$ref": "#/$defs/input"},
+            "right": {"$ref": "#/$defs/input"}
+          }
+        },
+        "options": {"type": "object"},
+        "summary": {"type": "object"},
+        "changes": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/change"}
+        },
+        "schema": {"type": "object"},
+        "column_stats": {"type": "object"},
+        "duplicates": {"type": "object"}
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "size", "format"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "size": {"type": "integer", "minimum": 0},
+        "format": {"type": "string"},
+        "sheet": {"type": ["string", "null"]}
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "key", "column", "old", "new"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$",
+          "description": "Truncated SHA-256, 32 hex characters."
+        },
+        "kind": {"enum": ["added", "removed", "changed"]},
+        "key": {"type": "object"},
+        "column": {"type": ["string", "null"]},
+        "old": {},
+        "new": {}
+      }
+    },
+    "pair": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {"type": "string"},
+      "description": "[type, text]. Null is [\"null\"] with no text."
+    }
+  }
+}

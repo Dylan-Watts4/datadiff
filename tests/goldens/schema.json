@@ -1,0 +1,109 @@
+{
+  "sha256": "3d09b28f147a257e552b27c7f2e97c9eec675f1ce73258f42853f1fcf2a6eebb",
+  "canonical": {
+    "format_version": "2",
+    "engine": "table",
+    "engine_version": "0.1.0",
+    "inputs": {
+      "left": {
+        "format": "csv",
+        "sha256": "852fec59d363ba44842b5d082aaed86456ee667a68873c4af88c85aeb72bab29",
+        "sheet": null,
+        "size": 19
+      },
+      "right": {
+        "format": "csv",
+        "sha256": "4e247acb406bd44ba0327b4e294deabc17f4289b3377bdc101fa8946245a2ca1",
+        "sheet": null,
+        "size": 20
+      }
+    },
+    "options": {
+      "allow_dup_keys": null,
+      "coerce": {},
+      "collapse_ws": false,
+      "delimiter": ",",
+      "empty_is_string": false,
+      "encoding": "utf-8",
+      "exact_compare": false,
+      "ignore": [],
+      "ignore_case": false,
+      "key_normalise": [],
+      "keys": [
+        "id"
+      ],
+      "left_sheet": null,
+      "map": [],
+      "nan_unequal": false,
+      "no_header": false,
+      "null_key_as_value": false,
+      "null_tokens": [
+        ""
+      ],
+      "quote": "\"",
+      "right_sheet": null,
+      "sheet": null,
+      "signed_zero": false,
+      "text_exact": false,
+      "tolerance": [],
+      "tolerance_columns": {},
+      "trim": false
+    },
+    "summary": {
+      "left_rows": 1,
+      "right_rows": 1,
+      "added": 0,
+      "removed": 0,
+      "changed": 0,
+      "unchanged": 1,
+      "schema_changes": 2,
+      "identical": false,
+      "duplicate_rows_dropped": {
+        "left": 0,
+        "right": 0
+      }
+    },
+    "schema": {
+      "columns": [
+        {
+          "name": "id",
+          "role": "key",
+          "left_type": "i64",
+          "right_type": "i64",
+          "compare_type": "i64",
+          "status": "unchanged"
+        },
+        {
+          "name": "kept",
+          "role": "value",
+          "left_type": "str",
+          "right_type": "str",
+          "compare_type": "str",
+          "status": "unchanged"
+        },
+        {
+          "name": "gone",
+          "role": "value",
+          "left_type": "str",
+          "right_type": null,
+          "compare_type": null,
+          "status": "removed"
+        },
+        {
+          "name": "extra",
+          "role": "value",
+          "left_type": null,
+          "right_type": "str",
+          "compare_type": null,
+          "status": "added"
+        }
+      ]
+    },
+    "column_stats": {},
+    "duplicates": {
+      "left": [],
+      "right": []
+    },
+    "changes": []
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "sha256": "82d03538c3604d7a861ed0c524ee8c4e5df9deee44af802b969cae4ccc39dbf9",
+  "canonical": {
+    "format_version": "2",
+    "engine": "table",
+    "engine_version": "0.1.0",
+    "inputs": {
+      "left": {
+        "format": "parquet",
+        "sha256": "64adabb8ccda8a404d6e7ae359b73ce5500c3936a053c3a1e7a45bbfd3a70018",
+        "sheet": null,
+        "size": 904
+      },
+      "right": {
+        "format": "parquet",
+        "sha256": "99007d8faf85ef55cc218315eab8ce43958c98a11616347ed19fb552caa5193b",
+        "sheet": null,
+        "size": 910
+      }
+    },
+    "options": {
+      "allow_dup_keys": null,
+      "coerce": {},
+      "collapse_ws": false,
+      "delimiter": ",",
+      "empty_is_string": false,
+      "encoding": "utf-8",
+      "exact_compare": false,
+      "ignore": [],
+      "ignore_case": false,
+      "key_normalise": [],
+      "keys": [
+        "id"
+      ],
+      "left_sheet": null,
+      "map": [],
+      "nan_unequal": false,
+      "no_header": false,
+      "null_key_as_value": false,
+      "null_tokens": [
+        ""
+      ],
+      "quote": "\"",
+      "right_sheet": null,
+      "sheet": null,
+      "signed_zero": false,
+      "text_exact": false,
+      "tolerance": [],
+      "tolerance_columns": {},
+      "trim": false
+    },
+    "summary": {
+      "left_rows": 6,
+      "right_rows": 6,
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "unchanged": 5,
+      "schema_changes": 0,
+      "identical": false,
+      "duplicate_rows_dropped": {
+        "left": 0,
+        "right": 0
+      }
+    },
+    "schema": {
+      "columns": [
+        {
+          "name": "id",
+          "role": "key",
+          "left_type": "i64",
+          "right_type": "i64",
+          "compare_type": "i64",
+          "status": "unchanged"
+        },
+        {
+          "name": "x",
+          "role": "value",
+          "left_type": "f64",
+          "right_type": "f64",
+          "compare_type": "f64",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "column_stats": {
+      "x": {
+        "max_abs": "2.2204460492503131e-16",
+        "max_rel": "2.2204460492503126e-16",
+        "max_ulp": "1"
+      }
+    },
+    "duplicates": {
+      "left": [],
+      "right": []
+    },
+    "changes": [
+      {
+        "column": "x",
+        "id": "4daad396494876ebabc0e65acea58df3",
+        "key": {
+          "id": [
+            "i64",
+            "6"
+          ]
+        },
+        "kind": "changed",
+        "new": [
+          "f64",
+          "3ff0000000000001"
+        ],
+        "old": [
+          "f64",
+          "3ff0000000000000"
+        ]
+      }
+    ]
+  }
+}
